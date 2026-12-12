@@ -1,9 +1,16 @@
-
 # ZeroEnclave — Zero-Knowledge Password & Media Enclave (Windows & Android)
 
-**ZeroEnclave** (`v1.5.1`) is a standalone, local-first, zero-knowledge password manager, encrypted media vault, and cross-device sync enclave engineered in pure **Go**. It delivers full cross-platform support for **Windows Desktop** and **Android**.
+**ZeroEnclave** (`v1.5.5`) is a standalone, local-first, zero-knowledge password manager, encrypted media vault, and cross-device sync enclave engineered in pure **Go**. It delivers full cross-platform support for **Windows Desktop** and **Android**.
 
-## What's New in v1.5.1
+## What's New in v1.5.5
+
+* **Protocol & Browser Extension Launch Fix (`zeroenclave://open/`):**
+  * Anchors default `vault.1v` resolution (and working directory when `--vault` is omitted) beside `ZeroEnclave.exe`, so launching from Vivaldi, Chrome, Edge, or Brave via the browser extension always opens your installed enclave instead of looking in the browser/system directory.
+* **Unlock Safety Guard (`pairDevice`):**
+  * `/api/unlock` now requires an explicit `pairDevice: true` flag (used only during manual Secret Key entry or QR device pairing on a fresh enclave) before initializing a vault, preventing cached `localStorage` Secret Keys from ever triggering `Init` or overwriting a vault when a file path is unavailable.
+
+<details>
+<summary>Previous releases: v1.5.2 – v1.5.4</summary>
 
 * **Clean Secure Notes Copy & Spoiler Controls:**
   * Copying notes in **Rendered View** automatically strips `||...||` spoiler markers outside code spans/fenced blocks so connection strings and notes paste cleanly without `||` symbols; switching to **Raw Markdown** copies verbatim source.
@@ -11,6 +18,11 @@
 * **Non-Destructive Auto-Hide Secrets:**
   * Stored Secure Notes remain unmodified plaintext while passwords, connection strings (`Password=...`, ADO.NET/JDBC, `user:pass@` URIs), JSON/env secret keys, JWTs, API tokens, PEM private keys, item passwords, and standalone high-entropy password lines are automatically redacted on render across detail view, Markdown preview, fenced code blocks, and History snapshots.
   * Added an **Auto-Hide: ON / OFF** toggle (`#btnToggleAutoHideSecrets`) in the Markdown editor header and non-intrusive toast feedback when secrets are pasted.
+* **Java Keystore Vaulting:** Dedicated Java Keystore items keep the original `.jks` file as an AES-256-GCM encrypted attachment and store its keystore password separately in the vault. The binary keystore is preserved as-is and is not parsed or modified.
+* **Java Keystore Detail Rendering:** Fixed JKS items showing the previously selected item's details when a keystore password is saved.
+* **Java Keystore Helper Text:** Added consistent inset spacing to the JKS password explanation so it aligns with the card's other content.
+
+</details>
 
 <details>
 <summary>Previous release: v1.5.0</summary>
@@ -283,12 +295,12 @@ ZeroEnclave gives you two flexible options for sync relaying:
 
 ---
 
-## Downloads & Installation (v1.5.1)
+## Downloads & Installation (v1.5.5)
 
 Pre-built binaries and packages are available under [Releases](https://github.com/ewceniza9009/1Vault/releases):
 
 ### 1. Windows Installer (Recommended)
-Download [`ZeroEnclave-Setup-v1.5.1.exe`](https://github.com/ewceniza9009/1Vault/releases/latest):
+Download [`ZeroEnclave-Setup-v1.5.5.exe`](https://github.com/ewceniza9009/1Vault/releases/latest):
 * **One-Click Install:** Installs without requiring Administrator privileges and preserves existing vault data seamlessly.
 * **CLI PATH Integration:** Automatically registers the install directory in User `PATH` so `ZeroEnclave run` / `pull` / `push` / `list` work from any terminal.
 * **Shortcuts:** Automatically creates Start Menu and Desktop shortcuts (`ZeroEnclave`) with the hexagonal ZeroEnclave emblem.
@@ -298,7 +310,7 @@ Download [`ZeroEnclave-Setup-v1.5.1.exe`](https://github.com/ewceniza9009/1Vault
 Download [`ZeroEnclave.exe`](https://github.com/ewceniza9009/1Vault/releases/latest) to run directly without installing.
 
 ### 3. Android Application (APK)
-Download [`ZeroEnclave-v1.5.1.apk`](https://github.com/ewceniza9009/1Vault/releases/latest):
+Download [`ZeroEnclave-v1.5.5.apk`](https://github.com/ewceniza9009/1Vault/releases/latest):
 * Production signed Release APK built with full optimization.
 * Powered by the embedded Go cryptographic & `1VBLOB` streaming core compiled via Android NDK CGO.
 * Supports Android 8.0+ (`arm64-v8a` and `x86_64`).
@@ -343,5 +355,5 @@ go build -buildmode=c-shared -ldflags="-s -w" -o "android/app/src/main/jniLibs/x
 
 # 2. Build Release APK with Gradle
 cmd /c "cd android && gradlew.bat assembleRelease"
-# Output artifact: android/app/build/outputs/apk/release/ZeroEnclave-v1.5.1.apk
+# Output artifact: android/app/build/outputs/apk/release/ZeroEnclave-v1.5.5-release.apk
 ```
